@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alif's QuizWeb - AI-Powered Quiz Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle/Background Decoration -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                </span>
+                <h1 class="logo-text">Alif's <span class="text-gradient">QuizWeb</span></h1>
+            </div>
+            <div class="header-actions">
+                <button id="btn-theme-toggle" class="btn-icon-text" title="Toggle Theme">
+                    <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg id="icon-moon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <span id="theme-text">Light Mode</span>
+                </button>
+                <button id="btn-change-key" class="btn-icon-text hidden" title="Manage API Key">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    <span>API Key</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <!-- SCREEN 1: API KEY CONFIG -->
+            <section id="screen-api" class="screen active">
+                <div class="card glassmorphism text-center">
+                    <div class="hero-icon">🔑</div>
+                    <h2 class="section-title">Enter Gemini API Key</h2>
+                    <p class="section-desc">
+                        QuizSpark uses Google's Gemini LLM to generate custom quizzes on any topic in real-time.
+                    </p>
+                    
+                    <div class="form-group">
+                        <div class="input-wrapper">
+                            <input type="password" id="input-api-key" placeholder="AIzaSy..." autocomplete="off" required>
+                            <button type="button" id="btn-toggle-key" class="input-icon-btn" aria-label="Toggle password visibility">
+                                <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="12" x2="23" y2="12"></line></svg>
+                                <svg id="icon-eye" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        <button type="button" id="btn-validate" class="btn btn-primary w-full">
+                            <span>Proceed to Generator</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>How to get a free API Key?</h3>
+                        <ol>
+                            <li>Go to the <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a>.</li>
+                            <li>Sign in with your Google account.</li>
+                            <li>Click on <strong>"Get API key"</strong>.</li>
+                            <li>Create a key in a new project and paste it above.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: QUIZ CONFIGURATION -->
+            <section id="screen-setup" class="screen">
+                <div class="card glassmorphism">
+                    <h2 class="section-title text-center">Customize Your Quiz</h2>
+                    <p class="section-desc text-center">Specify your parameters to let the AI formulate the questions.</p>
+
+                    <div class="setup-grid">
+                        <!-- Topic Selector -->
+                        <div class="control-group">
+                            <label for="input-topic" class="control-label">What do you want to be quizzed on?</label>
+                            <input type="text" id="input-topic" placeholder="e.g., Quantum Mechanics, JavaScript Basics, Ancient Egypt..." required>
+                            
+                            <div class="topic-suggestions">
+                                <span class="suggestion-chip">JavaScript</span>
+                                <span class="suggestion-chip">World History</span>
+                                <span class="suggestion-chip">Space & Astronomy</span>
+                                <span class="suggestion-chip">Movies & Cinema</span>
+                                <span class="suggestion-chip">General Science</span>
+                                <span class="suggestion-chip">Geography</span>
+                            </div>
+                        </div>
+
+                        <!-- Number of Questions & Difficulty -->
+                        <div class="form-row">
+                            <div class="control-group">
+                                <label class="control-label">Number of Questions</label>
+                                <div class="question-count-selector">
+                                    <button type="button" class="btn-count" data-count="5">5</button>
+                                    <button type="button" class="btn-count active" data-count="10">10</button>
+                                    <button type="button" class="btn-count" data-count="20">20</button>
+                                    <button type="button" class="btn-count" data-count="30">30</button>
+                                    <button type="button" class="btn-count" data-count="50">50</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label class="control-label">Difficulty Level</label>
+                                <div class="difficulty-selector">
+                                    <label class="diff-card">
+                                        <input type="radio" name="difficulty" value="Easy" checked>
+                                        <div class="diff-card-inner">
+                                            <span class="diff-name">Easy</span>
+                                        </div>
+                                    </label>
+                                    <label class="diff-card">
+                                        <input type="radio" name="difficulty" value="Medium">
+                                        <div class="diff-card-inner">
+                                            <span class="diff-name">Medium</span>
+                                        </div>
+                                    </label>
+                                    <label class="diff-card">
+                                        <input type="radio" name="difficulty" value="Hard">
+                                        <div class="diff-card-inner">
+                                            <span class="diff-name">Hard</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extra Options (Timer & Feedback) -->
+                        <div class="form-row">
+                            <div class="control-group toggle-group">
+                                <span class="control-label">Enable Timer (30s per question)</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-timer" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="control-group toggle-group">
+                                <span class="control-label">Immediate Answer Feedback</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-feedback" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-generate" class="btn btn-primary btn-generate w-full">
+                            <span>Spark Quiz Generator</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-3L12 3H5z"/><path d="M12 3v10"/><path d="m19 12-7-7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: LOADING -->
+            <section id="screen-loading" class="screen">
+                <div class="card glassmorphism text-center">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                        <div class="spinner-core">⚡</div>
+                    </div>
+                    <h2 class="loading-title">Generating Your Quiz...</h2>
+                    <p id="loading-message" class="loading-subtitle">Consulting the digital oracle...</p>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: QUIZ INTERFACE -->
+            <section id="screen-quiz" class="screen">
+                <div class="quiz-layout">
+                    <!-- Progress and Timer header -->
+                    <div class="quiz-status">
+                        <div class="progress-info">
+                            <span id="quiz-progress-text">Question 1 of 10</span>
+                            <span id="quiz-score-badge" class="badge">Score: 0</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="quiz-progress-bar" class="progress-bar"></div>
+                        </div>
+                        <!-- Timer bar -->
+                        <div id="timer-container" class="timer-container">
+                            <div id="timer-bar" class="timer-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="card glassmorphism question-card">
+                        <h3 id="question-text" class="question-title">Loading question...</h3>
+                        
+                        <div id="options-container" class="options-grid">
+                            <!-- Option cards will be injected here -->
+                        </div>
+
+                        <!-- Explanatory feedback box (shown immediately if toggled) -->
+                        <div id="feedback-explanation" class="feedback-explanation hidden">
+                            <div class="feedback-header">
+                                <span id="feedback-icon" class="feedback-icon"></span>
+                                <h4 id="feedback-title">Correct!</h4>
+                            </div>
+                            <p id="feedback-text">Explanation goes here.</p>
+                        </div>
+
+                        <!-- Footer actions inside quiz -->
+                        <div class="quiz-actions">
+                            <button id="btn-next" class="btn btn-primary hidden" disabled>
+                                <span>Next Question</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREEN 5: RESULTS -->
+            <section id="screen-results" class="screen">
+                <div class="card glassmorphism">
+                    <h2 class="section-title text-center">Quiz Completed!</h2>
+                    
+                    <div class="results-dashboard">
+                        <!-- Score Wheel -->
+                        <div class="score-wheel-container">
+                            <svg class="score-wheel" viewBox="0 0 100 100">
+                                <circle class="score-wheel-bg" cx="50" cy="50" r="40"></circle>
+                                <circle id="score-wheel-progress" class="score-wheel-fill" cx="50" cy="50" r="40"></circle>
+                            </svg>
+                            <div class="score-wheel-content">
+                                <span id="results-score" class="score-big">8/10</span>
+                                <span id="results-percent" class="score-sub">80%</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-label">Topic</span>
+                                <span id="stat-topic" class="stat-value">JavaScript</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Time Taken</span>
+                                <span id="stat-time" class="stat-value">2m 14s</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Accuracy</span>
+                                <span id="stat-accuracy" class="stat-value">80%</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-label">Difficulty</span>
+                                <span id="stat-difficulty" class="stat-value">Medium</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Motivational message -->
+                    <div class="feedback-banner text-center">
+                        <h3 id="results-headline">Outstanding!</h3>
+                        <p id="results-message">You have a strong command over this topic.</p>
+                    </div>
+
+                    <!-- Question Review Section -->
+                    <div class="review-section">
+                        <h3 class="review-title">Question Breakdown</h3>
+                        <div id="review-list" class="review-list">
+                            <!-- Review cards injected here -->
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button id="btn-restart" class="btn btn-primary">Try Another Quiz</button>
+                        <button id="btn-edit-settings" class="btn btn-secondary">Adjust Configuration</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="app-footer text-center">
+            <p>Alif's QuizWeb © 2026 • Made with ✨ using Gemini API</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">Notification message</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
